@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Renova CO — Demo</title>
+    <link rel="stylesheet" href="../css/GIH.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Renova CO</h1>
+      <p class="lead">Personalized retrofit roadmaps, incentives, and simple financing — demo. Enter a ZIP to see a plan in seconds.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Quick survey</h2>
+        <form id="input-form">
+          <div class="form-grid">
+            <label>ZIP code<br /><input id="zip" name="zip" required pattern="\d{5}" maxlength="5" /></label>
+            <label>Home size (sqft)<br /><input id="sqft" name="sqft" type="number" min="200" value="1500" /></label>
+            <label>Year built<br /><input id="year" name="year" type="number" min="1800" max="2025" value="1980" /></label>
+            <label>Primary heating<br />
+              <select id="fuel">
+                <option value="mixed">Mixed</option>
+                <option value="gas">Natural gas</option>
+                <option value="electric">Electric</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="row actions">
+            <label class="checkbox-inline"><input id="income" name="income" type="checkbox" /> Income-qualified</label>
+            <div style="margin-left:auto;display:flex;gap:8px">
+              <button type="submit" class="primary">Get my roadmap</button>
+              <button type="button" id="demoBtn" class="secondary">Use demo</button>
+            </div>
+          </div>
+
+          <details class="advanced">
+            <summary>Advanced options (grid, EV)</summary>
+            <div class="form-grid">
+              <label>Grid region (optional)<br />
+                <select id="gridRegion">
+                  <option value="auto">Detect from ZIP (demo)</option>
+                  <option value="xcel_co">Xcel Energy (Colorado)</option>
+                  <option value="regional_avg">Regional average (US)</option>
+                  <option value="high_renew">High-renewables grid</option>
+                </select>
+              </label>
+
+              <div>
+                <label>EV integration (optional)</label>
+                <div class="small">Check if you have or plan to buy an EV</div>
+                <label class="checkbox-inline"><input id="ev_yes" name="ev_yes" type="checkbox" /> EV planned</label>
+                <label>Estimated daily miles<br /><input id="evDailyMiles" name="evDailyMiles" type="number" min="0" value="30" /></label>
+                <label>Preferred charger<br />
+                  <select id="evChargerLevel">
+                    <option value="level1">Level 1 (120V) - slow</option>
+                    <option value="level2" selected>Level 2 (240V) - typical</option>
+                    <option value="dcfast">DC Fast</option>
+                  </select>
+                </label>
+              </div>
+              
+              <div>
+                <label class="checkbox-inline"><input id="rural_yes" type="checkbox" /> Plan chargers for my community</label>
+                <div id="ruralFields" style="display:none;margin-top:6px">
+                  <label>Community name (optional)<br /><input id="commName" type="text" placeholder="e.g. Ridgeline" /></label>
+                  <label>Population<br /><input id="population" type="number" min="0" value="1200" /></label>
+                  <label>Average daily visitors<br /><input id="visitors" type="number" min="0" value="40" /></label>
+                  <label>Distance to nearest charger (miles)<br /><input id="distNearest" type="number" min="0" value="35" /></label>
+                  <label>Local grid spare capacity (kW)<br /><input id="gridCapacity" type="number" min="0" placeholder="optional" /></label>
+                  <label>Priority<br />
+                    <select id="plannerPriority">
+                      <option value="accessibility">Maximize access</option>
+                      <option value="cost">Minimize cost</option>
+                      <option value="tourism">Support tourism</option>
+                    </select>
+                  </label>
+                  <label>Number of chargers<br /><input id="chargers" type="number" min="1" value="1" /></label>
+                </div>
+              </div>
+            </div>
+          </details>
+        </form>
+      </section>
+
+      <section id="results" class="card hidden">
+        <h2>Your Roadmap</h2>
+        <div id="summary"></div>
+        <div id="results-inner"></div>
+      </section>
+
+      <div id="pdf-wrap" class="card hidden" style="display:flex;gap:8px;align-items:center;">
+        <button id="download-pdf" class="download-btn">Download plan PDF</button>
+        <button id="print-btn" class="secondary">Print</button>
+      </div>
+
+      <section id="about" class="card">
+        <h2>About this demo</h2>
+        <p>This static demo shows a rules-based estimator and financing simulator for home energy upgrades. It's for presentation purposes only — numbers are illustrative.</p>
+      </section>
+    </main>
+
+    <footer>
+      <small>Prototype • No real applications are submitted</small>
+    </footer>
+
+    <!-- libraries for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="../js/GIH.js"></script>
+  </body>
+</html>

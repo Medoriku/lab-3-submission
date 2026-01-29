@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diyora's Portfolio</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://kit.fontawesome.com/092f14afa6.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <!-- Canvas-based aerospace background (starfield + nebula + orbital arcs) -->
+    <canvas id="site-bg" aria-hidden="true"></canvas>
+    <!-- Mobile fallback: lightweight animated gradient/clouds when canvas is disabled -->
+    <div id="mobile-bg" aria-hidden="true"></div>
+
+    <div id="header">
+        <div class="container">
+            <nav>
+                <img src="" class="logo">
+                <ul id="sidemenu">
+                    <li><a href="#header">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="hobbies.html">Hobbies</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <i class="fa-solid fa-circle-xmark" onclick="closemenu()"></i>
+                </ul>
+                <i class="fa-solid fa-bars" onclick="openmenu()"></i>
+            </nav>
+            <div class="header-row">
+                <div class="header-text">
+                    <p>Turning ideas into prototypes — and prototypes into missions.</p>
+                    <h1>Hi, I'm <span> <br> Diyora Daminova,  </span> <br> Aerospace Engineer <br> from Uzbekistan</h1>
+                </div>
+                <div class="header-canvas">
+                    <canvas id="constellation-canvas" aria-hidden="true"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- about -->
+    <div id="about">
+        <div class="container">
+            <div class="row">
+                <div class="about-col-1">
+                    <img src="../img/user.png" alt="">
+                </div>
+                <div class="about-col-2">
+                    <h1 class="sub-title">About me</h1>
+                    <p>Hi there! I'm Diyora — originally from Uzbekistan, now chasing stars and solving problems in Colorado. After high school, I moved to the U.S. to pursue a degree in Aerospace Engineering Sciences, with a passion for space, code, and building things that fly or move.
+Whether it's designing, prototyping, or programming, I love turning ambitious ideas into reality. I'm always up for a great conversation, a new challenge, or a bold collaboration.</p>
+
+                    <div class="tab-titles">
+                        <p class="tab-links active-link" onclick="opentab('Experience')">Experience</p>
+                        <p class="tab-links" onclick="opentab('Skills')">Skills</p>
+                        <p class="tab-links" onclick="opentab('Education')">Education</p>
+                    </div>
+<div class="tab-contents  active-tab" id="Experience">
+    <ul>
+        <li>
+            <span>Software/Systems Student Assistant</span>
+            <br>National Institute of Standards and Technology (NIST) | Boulder, CO, USA | July 2025 – Present
+            <br>• Lead the migration and deployment of research software and web applications across servers, enabling scalable computational modeling for scientific projects.
+            <br>• Optimize and maintain server infrastructure supporting scientific research in the CUBIT Quantum Initiative.
+            <br>• Implement data integrity, versioning, and security practices to safeguard critical datasets.
+        </li>
+        <li>
+            <span>Lead, Command & Data Handling Subteam</span>
+            <br>ASEN 4018 Senior Design, CU Boulder | Boulder, CO, USA | August 2025 – Present
+            <br>• Lead design of spacecraft command and data handling systems incorporating AI-enabled telemetry and predictive analytics for lunar greenhouse automation.
+            <br>• Coordinate multidisciplinary team to integrate sensors, data pipelines, and machine learning models for environmental monitoring and plant growth optimization.
+            <br>• Develop frameworks for autonomous decision-making and AI-assisted control in extreme lunar conditions.
+        </li>
+        <li>
+            <span>Engineering Support Student & Prototyping Assistant</span>
+            <br>Integrated Teaching and Learning Laboratory (ITLL) | Boulder, CO, USA | August 2023 – Present
+            <br>• Guide students on projects incorporating robotics into engineering prototypes.
+            <br>• Facilitate workshops on CAD, 3D printing, laser-cutting, and hands-on engineering projects.
+            <br>• Conduct maintenance and preventive operations on MarkForged printers, Objet 30 printers, and laser cutters.
+            <br>• Support experimental modules, troubleshoot technical issues, and contribute to lab operations.
+            <br>• Collaborate with supervisors to streamline prototyping processes and integrate technologies into the Engineering Center.
+        </li>
+        <li>
+            <span>Research Assistant</span>
+            <br>Aerospace Mechanics Research Center (MORIS) | Boulder, CO, USA | May 2024 – October 2024
+            <br>• Design GUI for multi-physics optimization software enabling simulations and automated parameter tuning.
+            <br>• Collaborate with PhD researchers to integrate machine learning methods, improving computational efficiency and predictive modeling accuracy.
+            <br>• Contribute to research software supporting workflows for aerospace system simulations.
+        </li>
+
+    </ul>
+</div>
+
+<div class="tab-contents" id="Skills">
+    <ul>
+        <li><span>Engineering Skills</span>
+            <br>Thermodynamics and Aerodynamics
+            <br>Statics, Dynamics, Controls, and Materials
+            <br>Electronics and Robotics
+            <br>Structural and Computational Analysis
+        </li>
+        <li><span>Technical Skills</span>
+            <br>Programming Languages: C, C++, MATLAB, Python, Pascal, JavaScript
+            <br>Web Technologies: HTML, XML, CSS
+            <br>Software & Tools: CAD, ANSYS, SolidWorks, COMSOL, TensorFlow, PyTorch, GUI Development
+        </li>
+        <li><span>Prototyping Skills</span>
+            <br>CAD Modeling
+            <br>3D Printing Technologies
+            <br>Laser Cutting
+            <br>Material Testing
+        </li>
+        <li><span>Data & Research Skills</span>
+            <br>Data Analysis & Visualization
+            <br>Experimental Design & Testing
+            <br>Sensor Integration & Telemetry
+        </li>
+    </ul>
+</div>
+
+<div class="tab-contents" id="Education">
+    <ul>
+        <li><span>University of Colorado Boulder</span>
+            <br>Bachelor of Science
+            <br>Major: Aerospace Engineering Sciences
+            <br>Minor: Computer Science
+        </li>
+        <li><span>Academic Lyceum of Westminster International University in Tashkent</span>
+            <br>High School Diploma
+            <br>Major: Database Operation Systems
+        </li>
+    </ul>
+</div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+     <!-- Portfolio -->
+    <div id="portfolio">
+        <div class="container">
+            <h1 class="sub-title">My work</h1>
+            <div class="work-list">
+                <div class="work">
+                    <img src="../img/greenhouse.png" alt="Project Plant greenhouse">
+                    <div class="layer">
+                        <h3>Project Plant</h3>
+                        <p>The self-monitoring greenhouse designed to eliminate food waste CO2 emissions and teach sustainable food production.</p>
+                        <a href="https://drive.google.com/file/d/1Ck1PyUv6Admh2Ne2IOli_5VTCMerI9_7/view?usp=sharing" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-link"></i></a>
+                    </div>
+                </div>
+
+                <div class="work">
+                    <img src="../img/balloon.png" alt="Unisat nanosatellite project photo">
+                    <div class="layer">
+                        <h3>Unisat Nano-satellite Educational Programme</h3>
+                        <p>I was a part of the first cohort of women who built a nanosatellite through this program, marking a significant achievement in the advancement of space technology in Uzbekistan.</p>
+                        <a href="https://www.unicef.org/kazakhstan/en/stories/sky-not-limit" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-link"></i></a>
+                    </div>
+                </div>
+
+                <div class="work">
+                    <img src="../img/moris.png" alt="GUI for MORIS project screenshot">
+                    <div class="layer">
+                        <h3>Graphical User Interface for Multi-physics Optimization Research and Innovation System</h3>
+                        <p>This code provides a research platform for PDE constrained optimization with focus on shape and topology optimization using an isogeometric formulation of the extended finite element method.</p>
+                        <a href="https://github.com/kkmaute/moris" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-link"></i></a>
+                    </div>
+                </div>
+
+                <div class="work">
+                    <img src="../img/cmm.png" alt="Circular Materials Marketplace screenshot">
+                    <div class="layer">
+                        <h3>Circular Materials Marketplace</h3>
+                        <p>Campus-wide platform where students and departments can post surplus materials for reuse.</p>
+                        <a href="../../cmm.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-link"></i></a>
+                    </div>
+                </div>
+                <div class="work">
+                    <img src="../img/RenovaCO.png" alt="RenovaCO">
+                    <div class="layer">
+                        <h3>RenovaCO</h3>
+                        <p>Colorado local tool that helps homeowners plan and finance energy-efficient upgrades.</p>
+                        <a href="../../GIH.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-link"></i></a>
+                    </div>
+                </div>
+                <div class="work">
+                    <img src="../img/sproutnik.png" alt="Sproutnik Project">
+                    <div class="layer">
+                        <h3>Sproutnik</h3>
+                        <p>Sproutnik is a CU Boulder senior-design project to design, build, and field-test an autonomous lunar greenhouse capable of sustaining 20 AstroPlants beneath 3 m of regolith.</p>
+                        <a href="https://www.colorado.edu/aerospace/academics/undergraduates/senior-design-projects/2025-2026/sproutnik" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-link"></i></a>
+                        <a class="abstract-btn" href="../img/abstract.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-pdf"></i><span>Abstract</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+
+    <!-- Awards / Recognition -->
+    <div id="awards">
+        <div class="container">
+            <h1 class="sub-title">Awards & Recognition</h1>
+            <div class="awards-scroller-wrap">
+                <button class="scroller-btn left" data-dir="-1" aria-label="Scroll left">◀</button>
+                <div class="awards-scroller" id="awards-scroller">
+                    <!-- Replace these sample items with your real award images and text -->
+                    <div class="award">
+                        <img src="../img/csc_award.png" alt="Award CMM">
+                        <p class="award-title">Best Technology Award</p>
+                            <p class="award-meta"><span class="award-date">Oct 2025</span><a class="award-org" href="https://www.colorado.edu/innovate/congratulations-2025-colorado-sustainability-challenge-winners" target="_blank" rel="noopener noreferrer">Colorado Sustainability Challenge</a></p>
+                        <p class="award-desc">Selected for the best use of technology in the solution.</p>
+                    </div>
+                    <div class="award">
+                        <img src="../img/unicef_interview.png" alt="Recognition">
+                        <p class="award-title">Interview article</p>
+                            <p class="award-meta"><span class="award-date">Oct 2025</span><a class="award-org" href="https://www.unicef.org/uzbekistan/en/stories/story-future-first-female-astronaut-independent-uzbekistan" target="_blank" rel="noopener noreferrer">UNICEF</a></p>
+                        <p class="award-desc">The story of the future first female astronaut of independent Uzbekistan.</p>
+                    </div>
+                        <div class="award">
+                            <img src="../img/unisat_mentors.JPG" alt="UniSat Mentors">
+                            <p class="award-title">UniSat 3.0 Mentorship</p>
+                                <p class="award-meta"><span class="award-date">Jun-Sept, 2025</span><a class="award-org" href="https://www.uzdaily.uz/en/build-launch-inspire-unisat-30-girls-aim-for-space/" target="_blank" rel="noopener noreferrer">UzDaily</a></p>
+                            <p class="award-desc">Mentored young women in orbital mechanics through the UniSat program.</p>
+                        </div>
+                </div>
+                <button class="scroller-btn right" data-dir="1" aria-label="Scroll right">▶</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Contact -->
+    <div id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="contact-left">
+                    <h1 class="sub-title">Contact me</h1>
+                    <p><i class="fa-solid fa-paper-plane"></i> Diyora.Daminova@colorado.edu</p>
+                    <p><i class="fa-solid fa-phone"></i>+1 312-877-6147</p>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/medoriku?igsh=cDJ1cTd6Z2s4cmVo&utm_source=qr" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/diyoradaminova/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://github.com/Medoriku" target="_blank"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                    <a href="../img/Resume_Diyora_Daminova_Fall_2025.pdf" download class="btn btn2">Download CV</a>
+                </div>
+
+                <div class="contact-right">
+                    <form name="submit-to-google-sheet">
+                        <input type="text" name="Name" placeholder="Your Name" required>
+                        <input type="email" name="Email" placeholder="Your Email" required>
+                        <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
+                        <button id="contact-submit" type="submit" class="btn btn2">Submit</button>
+                    </form>
+                    <span id="msg"></span>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2024 Diyora Daminova. All Rights Reserved.</p>
+        </div>
+    </div>
+    <!-- Contact -->
+
+        <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzPtkmLdV0PxvuqF2UYvSUe1QYnDGaoALqT7Qi_gzNLt72Z2qRtTNTnxC5RcJSgoV0/exec'
+        const form = document.forms['submit-to-google-sheet']
+        const msg = document.getElementById("msg")
+        const submitBtn = document.getElementById('contact-submit')
+
+        async function handleFormSubmit(e){
+            e.preventDefault()
+            msg.innerHTML = ''
+            submitBtn.disabled = true
+            submitBtn.textContent = 'Sending...'
+                try{
+                const formData = new FormData(form)
+                // add client-side timestamp (ISO) so the sheet receives a timestamp field
+                formData.append('timestamp', new Date().toISOString())
+                const response = await fetch(scriptURL, { method: 'POST', body: formData })
+                // If the response isn't OK, try to read text for debugging
+                if(!response.ok){
+                    let text = ''
+                    try{ text = await response.text() }catch(err){}
+                    throw new Error('Server returned status ' + response.status + (text? (': '+text) : ''))
+                }
+                msg.innerHTML = "Message sent successfully"
+                setTimeout(()=>{ msg.innerHTML = '' }, 5000)
+                form.reset()
+            }catch(error){
+                console.error('Contact form error:', error)
+                // Provide a user-visible error hint
+                msg.innerHTML = 'Sorry — message not sent. Try again or email Diyora directly.'
+            }finally{
+                submitBtn.disabled = false
+                submitBtn.textContent = 'Submit'
+            }
+        }
+
+        if(form){
+            form.addEventListener('submit', handleFormSubmit)
+        }
+    </script>
+
+
+    <script>
+        var tablinks = document.getElementsByClassName("tab-links");
+        var tabcontents = document.getElementsByClassName("tab-contents");
+
+        function opentab(tabname) {
+            for (tablink of tablinks) {
+                tablink.classList.remove("active-link")
+            }
+            for (tabcontent of tabcontents) {
+                tabcontent.classList.remove("active-tab")
+            }
+
+            event.currentTarget.classList.add("active-link");
+            document.getElementById(tabname).classList.add("active-tab");
+        }
+    </script>
+
+    <script src="../js/background.js" defer></script>
+    <script src="../js/constellations.js" defer></script>
+    <script src="../js/awards.js" defer></script>
+
+    <script>
+        var sidemenu = document.getElementById("sidemenu");
+
+        function openmenu() {
+            sidemenu.style.right = "0";
+        }
+
+        function closemenu() {
+            sidemenu.style.right = "-200px";
+        }
+
+    </script>
+
+
+
+</body>
+</html>

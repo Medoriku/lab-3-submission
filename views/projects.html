@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Diyora's Portfolio</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://kit.fontawesome.com/092f14afa6.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <!-- Canvas-based aerospace background -->
+    <canvas id="site-bg" aria-hidden="true"></canvas>
+    <div id="mobile-bg" aria-hidden="true"></div>
+
+    <div id="header">
+        <div class="container">
+            <nav>
+                <img src="" class="logo">
+                <ul id="sidemenu">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="home.html#about">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="hobbies.html">Hobbies</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="home.html#contact">Contact</a></li>
+                    <i class="fa-solid fa-circle-xmark" onclick="closemenu()"></i>
+                </ul>
+                <i class="fa-solid fa-bars" onclick="openmenu()"></i>
+            </nav>
+            <div class="header-text" style="margin-top: 60px;">
+                <h1>My <span>Projects</span></h1>
+                <p>Detailed exploration of my work across aerospace, software, and sustainability</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects Section -->
+    <div id="portfolio">
+        <div class="container" style="margin-top: -600px;">
+            <div class="work-list">
+                <!-- Project 1 -->
+                <div class="work">
+                    <img src="../img/greenhouse.png" alt="Project Plant greenhouse">
+                    <div class="layer">
+                        <h3>Project Plant</h3>
+                        <p>The self-monitoring greenhouse designed to eliminate food waste CO2 emissions and teach sustainable food production.</p>
+                        <p style="font-size: 0.85rem; color: #F7B6E0; margin-top: 0.5rem;"><strong>Skills:</strong> IoT, Machine Learning, Sensor Integration</p>
+                        <a href="https://drive.google.com/file/d/1Ck1PyUv6Admh2Ne2IOli_5VTCMerI9_7/view?usp=sharing" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-link"></i></a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="work">
+                    <img src="../img/balloon.png" alt="Unisat nanosatellite project photo">
+                    <div class="layer">
+                        <h3>Unisat Nano-satellite Educational Programme</h3>
+                        <p>I was a part of the first cohort of women who built a nanosatellite through this program, marking a significant achievement in the advancement of space technology in Uzbekistan.</p>
+                        <p style="font-size: 0.85rem; color: #F7B6E0; margin-top: 0.5rem;"><strong>Skills:</strong> Orbital Mechanics, Satellite Engineering, Collaboration</p>
+                        <a href="https://www.unicef.org/kazakhstan/en/stories/sky-not-limit" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-link"></i></a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="work">
+                    <img src="../img/moris.png" alt="GUI for MORIS project screenshot">
+                    <div class="layer">
+                        <h3>Graphical User Interface for Multi-physics Optimization Research and Innovation System</h3>
+                        <p>This code provides a research platform for PDE constrained optimization with focus on shape and topology optimization using an isogeometric formulation of the extended finite element method.</p>
+                        <p style="font-size: 0.85rem; color: #F7B6E0; margin-top: 0.5rem;"><strong>Skills:</strong> GUI Development, MATLAB, Optimization</p>
+                        <a href="https://github.com/kkmaute/moris" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-link"></i></a>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="work">
+                    <img src="../img/cmm.png" alt="Circular Materials Marketplace screenshot">
+                    <div class="layer">
+                        <h3>Circular Materials Marketplace</h3>
+                        <p>Campus-wide platform where students and departments can post surplus materials for reuse.</p>
+                        <p style="font-size: 0.85rem; color: #F7B6E0; margin-top: 0.5rem;"><strong>Skills:</strong> Web Development, Full-stack, Sustainability</p>
+                        <a href="../../cmm.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-link"></i></a>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="work">
+                    <img src="../img/RenovaCO.png" alt="RenovaCO">
+                    <div class="layer">
+                        <h3>RenovaCO</h3>
+                        <p>Colorado local tool that helps homeowners plan and finance energy-efficient upgrades.</p>
+                        <p style="font-size: 0.85rem; color: #F7B6E0; margin-top: 0.5rem;"><strong>Skills:</strong> Web Development, Energy Technology</p>
+                        <a href="../../GIH.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-link"></i></a>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="work">
+                    <img src="../img/sproutnik.png" alt="Sproutnik Project">
+                    <div class="layer">
+                        <h3>Sproutnik</h3>
+                        <p>Sproutnik is a CU Boulder senior-design project to design, build, and field-test an autonomous lunar greenhouse capable of sustaining 20 AstroPlants beneath 3 m of regolith.</p>
+                        <p style="font-size: 0.85rem; color: #F7B6E0; margin-top: 0.5rem;"><strong>Skills:</strong> Lunar Engineering, Autonomous Systems, Greenhouse Design</p>
+                        <a href="https://www.colorado.edu/aerospace/academics/undergraduates/senior-design-projects/2025-2026/sproutnik" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-link"></i></a>
+                        <a class="abstract-btn" href="../img/abstract.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-pdf"></i><span>Abstract</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="contact-left">
+                    <h1 class="sub-title">Contact me</h1>
+                    <p><i class="fa-solid fa-paper-plane"></i> Diyora.Daminova@colorado.edu</p>
+                    <p><i class="fa-solid fa-phone"></i>+1 312-877-6147</p>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/medoriku?igsh=cDJ1cTd6Z2s4cmVo&utm_source=qr" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/diyoradaminova/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://github.com/Medoriku" target="_blank"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                    <a href="../img/Resume_Diyora_Daminova_Fall_2025.pdf" download class="btn btn2">Download CV</a>
+                </div>
+
+                <div class="contact-right">
+                    <form name="submit-to-google-sheet">
+                        <input type="text" name="Name" placeholder="Your Name" required>
+                        <input type="email" name="Email" placeholder="Your Email" required>
+                        <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
+                        <button id="contact-submit" type="submit" class="btn btn2">Submit</button>
+                    </form>
+                    <span id="msg"></span>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2024 Diyora Daminova. All Rights Reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzPtkmLdV0PxvuqF2UYvSUe1QYnDGaoALqT7Qi_gzNLt72Z2qRtTNTnxC5RcJSgoV0/exec'
+        const form = document.forms['submit-to-google-sheet']
+        const msg = document.getElementById("msg")
+        const submitBtn = document.getElementById('contact-submit')
+
+        async function handleFormSubmit(e){
+            e.preventDefault()
+            msg.innerHTML = ''
+            submitBtn.disabled = true
+            submitBtn.textContent = 'Sending...'
+                try{
+                const formData = new FormData(form)
+                formData.append('timestamp', new Date().toISOString())
+                const response = await fetch(scriptURL, { method: 'POST', body: formData })
+                if(!response.ok){
+                    let text = ''
+                    try{ text = await response.text() }catch(err){}
+                    throw new Error('Server returned status ' + response.status + (text? (': '+text) : ''))
+                }
+                msg.innerHTML = "Message sent successfully"
+                setTimeout(()=>{ msg.innerHTML = '' }, 5000)
+                form.reset()
+            }catch(error){
+                console.error('Contact form error:', error)
+                msg.innerHTML = 'Sorry — message not sent. Try again or email Diyora directly.'
+            }finally{
+                submitBtn.disabled = false
+                submitBtn.textContent = 'Submit'
+            }
+        }
+
+        if(form){
+            form.addEventListener('submit', handleFormSubmit)
+        }
+    </script>
+
+    <script src="../js/background.js" defer></script>
+    <script src="../js/constellations.js" defer></script>
+    <script src="../js/awards.js" defer></script>
+
+    <script>
+        var sidemenu = document.getElementById("sidemenu");
+
+        function openmenu() {
+            sidemenu.style.right = "0";
+        }
+
+        function closemenu() {
+            sidemenu.style.right = "-200px";
+        }
+    </script>
+
+</body>
+
+</html>

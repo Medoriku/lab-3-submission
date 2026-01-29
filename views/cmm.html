@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Circular Materials Marketplace</title>
+  <link rel="stylesheet" href="../css/cmm.css" />
+  <style>
+    /* Button with icon specific to this page */
+    .btn-post{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:#8dc63f;
+      color:#fff;
+      border:0;
+      padding:10px 14px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:700;
+      box-shadow: 0 8px 20px rgba(2,86,40,0.08);
+    }
+    .btn-post img.btn-icon{
+      width:18px;height:18px;object-fit:cover;display:inline-block;border-radius:4px;
+    }
+  </style>
+  <script defer src="../js/cmm.js"></script>
+</head>
+<body>
+  <header id="header">
+    <div class="container">
+      <a href="index.html" class="site-logo"><img src="../img/logo.png" alt="CU CMM logo"/></a>
+      <nav>
+        <ul>
+          <li><a href="#market">Marketplace</a></li>
+          <li><button id="loginBtn" class="btn-login" aria-haspopup="dialog">Login</button></li>
+        </ul>
+      </nav>
+
+      <div class="header-bubbles" aria-hidden="true">
+        <span class="bubble b1"></span>
+        <span class="bubble b2"></span>
+        <span class="bubble b3"></span>
+        <span class="bubble b4"></span>
+        <span class="bubble b5"></span>
+      </div>
+
+      <div class="header-text">
+        <h1 style="color:#6b6b6b">Circular Materials <span>Marketplace</span></h1>
+        <p style="color:#6b6b6b;max-width:780px">Turning campus waste into opportunity — post, claim, and reuse surplus materials across CU Boulder.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <section id="exec" class="container" style="padding-top:0 px;">
+      <p>At CU Boulder, usable materials like wood, metals, textiles, electronics, and 3D printing scraps go unused or end up in landfills. The Circular Materials Marketplace is a campus-wide platform where students and departments can post surplus materials for reuse. By combining digital accessibility, sustainability metrics, and integration with existing programs like ITLP’s 3D printing recycling, we create a closed-loop system that saves money, reduces waste, and fosters innovation.</p>
+    </section>
+
+    <section id="market" class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+        <h2 class="sub-title">Marketplace</h2>
+        <div style="display:flex;gap:12px;align-items:center;margin-top:8px;">
+          <button class="btn-post" id="newPostBtn">
+            <span>Post an Item</span>
+          </button>
+          <div class="dashboard-mini" title="Sustainability snapshot">
+            <strong id="diverted">0</strong> lbs diverted
+          </div>
+        </div>
+      </div>
+
+  <div class="filters" style="margin-top:20px;display:flex;flex-wrap:wrap;">
+        <select id="categoryFilter">
+          <option value="all">All categories</option>
+          <option>Wood</option>
+          <option>Metal</option>
+          <option>Textiles</option>
+          <option>Electronics</option>
+          <option>3D Printing</option>
+        </select>
+        <input id="search" placeholder="Search items, locations..." />
+      </div>
+
+      <div class="tiles" id="tiles" style="margin-top:28px;">
+        <!-- tiles populated by JS -->
+      </div>
+      <div style="text-align:center;margin-top:18px;">
+        <button id="toggleMore" class="btn-small" data-hint="Show more items">Show more</button>
+      </div>
+
+      <p style="color:#7a7a7a;margin-top:18px;font-size:14px;">Each tile shows photos, location, pickup windows, and a simple claim/reserve button. Items posted by university-verified departments are highlighted.</p>
+    </section>
+
+
+  </main>
+
+  <footer class="copyright">
+    Circular Materials Marketplace — CU Boulder • Turn campus waste into opportunity
+  </footer>
+
+  <!-- Post modal (hidden by default) -->
+  <div id="postModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <h3>Post an item</h3>
+      <form id="postForm">
+        <input name="title" placeholder="Item title (e.g., PLA sheets)" required />
+        <input name="category" placeholder="Category" required />
+  <input name="location" placeholder="Pickup location (building/room)" required />
+  <input name="pickup" placeholder="Pickup window (e.g., Mon 2–5pm)" />
+  <input name="weight" placeholder="Estimated weight (lbs)" required />
+        <label style="color:#cfcfcf;font-size:13px;margin-top:8px;display:block;">Add photo (optional)</label>
+        <input type="file" name="image" accept="image/*" />
+        <textarea name="notes" placeholder="Notes, pickup window, and contact" rows="3"></textarea>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <button class="btn btn2" type="submit">Post</button>
+          <button class="btn btn2" type="button" id="cancelPost">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Login modal (hidden by default) -->
+  <div id="loginModal" class="modal" aria-hidden="true" aria-labelledby="loginTitle">
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <h3 id="loginTitle">Sign in</h3>
+      <form id="loginForm">
+        <label for="loginEmail" style="font-size:13px;color:#6b6b6b">Email</label>
+        <input id="loginEmail" name="email" type="email" placeholder="you@school.edu" required />
+
+        <label for="loginPassword" style="font-size:13px;color:#6b6b6b;margin-top:8px;display:block;">Password</label>
+        <input id="loginPassword" name="password" type="password" placeholder="Password" required />
+
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+          <input id="showPassword" type="checkbox" />
+          <label for="showPassword" style="font-size:13px;color:#6b6b6b;">Show password</label>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+          <input id="rememberMe" type="checkbox" name="remember" />
+          <label for="rememberMe" style="font-size:13px;color:#6b6b6b;">Remember me</label>
+        </div>
+
+        <div id="loginError" aria-live="polite" style="color:#b83b3b;font-size:13px;margin-top:8px;display:none;"></div>
+
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <button class="btn btn2" type="submit">Sign in</button>
+          <button class="btn btn2" type="button" id="loginCancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+<script>
+  // Enable bubble animations unless user prefers reduced motion
+  (function(){
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!prefersReduced){
+      document.getElementById('header').classList.add('animate-bubbles');
+      console.log('Bubble animations enabled');
+    } else {
+      console.log('User prefers reduced motion — bubble animations disabled');
+    }
+  })();
+</script>
+</html>

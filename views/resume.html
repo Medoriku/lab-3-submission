@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://kit.fontawesome.com/092f14afa6.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        .resume-container {
+            background: rgba(26, 26, 46, 0.95);
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            color: #ffffff;
+        }
+
+        .resume-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #FF9CC2;
+            padding-bottom: 20px;
+        }
+
+        .resume-name {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #FF9CC2;
+            margin-bottom: 10px;
+        }
+
+        .resume-contact {
+            font-size: 0.9rem;
+            color: #ababab;
+            line-height: 1.6;
+        }
+
+        .resume-contact a {
+            color: #FF9CC2;
+            text-decoration: none;
+        }
+
+        .resume-contact a:hover {
+            text-decoration: underline;
+        }
+
+        .resume-section {
+            margin-bottom: 25px;
+        }
+
+        .resume-section-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #FF9CC2;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #FF9CC2;
+            padding-bottom: 8px;
+        }
+
+        .resume-entry {
+            margin-bottom: 20px;
+        }
+
+        .resume-entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+        }
+
+        .resume-entry-title {
+            font-weight: bold;
+            color: #ffffff;
+            font-size: 1rem;
+        }
+
+        .resume-entry-date {
+            color: #F7B6E0;
+            font-size: 0.9rem;
+        }
+
+        .resume-entry-company {
+            color: #FF9CC2;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .resume-entry-details {
+            color: #ababab;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .resume-bullet {
+            margin-left: 20px;
+            color: #ababab;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        .resume-bullet li {
+            margin-bottom: 5px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .skill-category {
+            margin-bottom: 15px;
+        }
+
+        .skill-category-title {
+            font-weight: bold;
+            color: #FF9CC2;
+            margin-bottom: 8px;
+        }
+
+        .skill-category-content {
+            color: #ababab;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .resume-container {
+                padding: 20px;
+            }
+
+            .resume-entry-header {
+                flex-direction: column;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Download button styling */
+        .download-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #FF9CC2, #F7B6E0);
+            color: #fff;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 156, 194, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 156, 194, 0.6);
+        }
+
+        .download-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* PDF-specific black and white styles */
+        @media print, (prefers-color-scheme: light) {
+            .resume-container.pdf-export {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 30px !important;
+            }
+
+            .resume-container.pdf-export .resume-name {
+                color: #000000 !important;
+            }
+
+            .resume-container.pdf-export .resume-section-title {
+                color: #000000 !important;
+                border-bottom-color: #000000 !important;
+            }
+
+            .resume-container.pdf-export .resume-entry-company {
+                color: #333333 !important;
+            }
+
+            .resume-container.pdf-export .resume-entry-title {
+                color: #000000 !important;
+            }
+
+            .resume-container.pdf-export .resume-entry-date {
+                color: #333333 !important;
+            }
+
+            .resume-container.pdf-export .resume-contact {
+                color: #333333 !important;
+            }
+
+            .resume-container.pdf-export .resume-contact a {
+                color: #000000 !important;
+            }
+
+            .resume-container.pdf-export .resume-entry-details,
+            .resume-container.pdf-export .resume-bullet,
+            .resume-container.pdf-export .skill-category-content {
+                color: #333333 !important;
+            }
+
+            .resume-container.pdf-export .skill-category-title {
+                color: #000000 !important;
+            }
+
+            .resume-container.pdf-export .resume-header {
+                border-bottom-color: #000000 !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Canvas-based aerospace background -->
+    <canvas id="site-bg" aria-hidden="true"></canvas>
+    <div id="mobile-bg" aria-hidden="true"></div>
+
+    <div id="header">
+        <div class="container">
+            <nav>
+                <img src="" class="logo">
+                <ul id="sidemenu">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="home.html#about">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="hobbies.html">Hobbies</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="home.html#contact">Contact</a></li>
+                    <i class="fa-solid fa-circle-xmark" onclick="closemenu()"></i>
+                </ul>
+                <i class="fa-solid fa-bars" onclick="openmenu()"></i>
+            </nav>
+            <div class="header-text" style="margin-top: 20px;">
+                <h1>My <span>Resume</span></h1>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download PDF Button -->
+    <button class="download-btn" onclick="downloadResumePDF()">
+        <i class="fa-solid fa-file-pdf"></i>
+        Download PDF
+    </button>
+
+    <!-- Resume Content -->
+    <div style="padding-top: 0px; margin-top: 0px;">
+        <div class="container">
+            <div class="resume-container" style="margin-top: -650px;">
+                <!-- Header -->
+                <div class="resume-header">
+                    <div class="resume-name">Diyora Daminova</div>
+                    <div class="resume-contact">
+                        <p>Boulder, CO 80303 | <a href="mailto:diyora.daminova@colorado.edu">diyora.daminova@colorado.edu</a> | +1 (312) 877-6147</p>
+                    </div>
+                </div>
+
+                <!-- Education Section -->
+                <div class="resume-section">
+                    <div class="resume-section-title">Education</div>
+                    
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div>
+                                <div class="resume-entry-company">University of Colorado Boulder</div>
+                                <div class="resume-entry-title">B.S. Aerospace Engineering Sciences, Minor in Computer Science</div>
+                            </div>
+                            <div class="resume-entry-date">Expected Dec 2026</div>
+                        </div>
+                        <ul class="resume-bullet">
+                            <li>Chancellor's Achievement Scholarship Recipient</li>
+                            <li>Quantum Scholars Fellowship Recipient</li>
+                            <li>Benson Undergraduate Fellowship Recipient</li>
+                            <li>Executive Board, Public Relations Chair — Society of Asian Scientists and Engineers (SASE)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experience Section -->
+                <div class="resume-section">
+                    <div class="resume-section-title">Experience</div>
+                    
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div>
+                                <div class="resume-entry-company">National Institute of Standards and Technology (NIST)</div>
+                                <div class="resume-entry-title">Software/Systems Student Assistant</div>
+                            </div>
+                            <div class="resume-entry-date">Jul 2025 – Present</div>
+                        </div>
+                        <ul class="resume-bullet">
+                            <li>Lead the migration and deployment of research software and web applications across servers, enabling scalable computational modeling for scientific projects.</li>
+                            <li>Optimize and maintain server infrastructure supporting scientific research in the CUBIT Quantum Initiative.</li>
+                            <li>Implement data integrity, versioning, and security practices to safeguard critical datasets.</li>
+                        </ul>
+                    </div>
+
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div>
+                                <div class="resume-entry-company">ASEN 4018 Senior Design, CU Boulder</div>
+                                <div class="resume-entry-title">Lead, Command & Data Handling Subteam</div>
+                            </div>
+                            <div class="resume-entry-date">Aug 2025 – Present</div>
+                        </div>
+                        <ul class="resume-bullet">
+                            <li>Lead the design of spacecraft command and data handling systems incorporating AI-enabled telemetry and predictive analytics for lunar greenhouse automation.</li>
+                            <li>Coordinate multidisciplinary team to integrate sensors, data pipelines, and machine learning models for environmental monitoring and plant growth optimization.</li>
+                            <li>Develop frameworks for autonomous decision-making and AI-assisted control in extreme lunar conditions.</li>
+                        </ul>
+                    </div>
+
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div>
+                                <div class="resume-entry-company">Aerospace Mechanics Research Center (MORIS), CU Boulder</div>
+                                <div class="resume-entry-title">Research Assistant</div>
+                            </div>
+                            <div class="resume-entry-date">May 2024 – Oct 2024</div>
+                        </div>
+                        <ul class="resume-bullet">
+                            <li>Designed GUI for multi-physics optimization software enabling simulations and automated parameter tuning.</li>
+                            <li>Collaborated with PhD researchers to integrate machine learning methods, improving computational efficiency and predictive modeling accuracy.</li>
+                            <li>Contributed to research software supporting workflows for aerospace system simulations.</li>
+                        </ul>
+                    </div>
+
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div>
+                                <div class="resume-entry-company">Integrated Teaching and Learning Lab (ITLL), CU Boulder</div>
+                                <div class="resume-entry-title">Engineering Support Student</div>
+                            </div>
+                            <div class="resume-entry-date">Aug 2023 – Present</div>
+                        </div>
+                        <ul class="resume-bullet">
+                            <li>Guide students on projects incorporating robotics into engineering prototypes.</li>
+                            <li>Facilitate workshops on CAD, 3D printing, laser-cutting, and hands-on engineering projects.</li>
+                            <li>Maintain lab infrastructure, assist with research, and support experimental modules.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Technical Skills Section -->
+                <div class="resume-section">
+                    <div class="resume-section-title">Technical Skills</div>
+                    
+                    <div class="skills-grid">
+                        <div class="skill-category">
+                            <div class="skill-category-title">Programming & AI</div>
+                            <div class="skill-category-content">Python, C/C++, MATLAB, JavaScript, Pascal; Machine Learning, Neural Networks, Data Analysis</div>
+                        </div>
+
+                        <div class="skill-category">
+                            <div class="skill-category-title">Tools & Platforms</div>
+                            <div class="skill-category-content">TensorFlow, PyTorch, CAD Modeling, 3D Printing, GUI Development, Server Management</div>
+                        </div>
+
+                        <div class="skill-category">
+                            <div class="skill-category-title">Areas of Expertise</div>
+                            <div class="skill-category-content">AI-driven Systems, Data Handling, Computational Modeling, Prototyping, Aerospace Systems</div>
+                        </div>
+
+                        <div class="skill-category">
+                            <div class="skill-category-title">Engineering Skills</div>
+                            <div class="skill-category-content">Thermodynamics, Aerodynamics, Controls, Structural Analysis, Material Science, Robotics</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="../js/background.js" defer></script>
+    <script src="../js/constellations.js" defer></script>
+    <script src="../js/awards.js" defer></script>
+
+    <script>
+        var sidemenu = document.getElementById("sidemenu");
+
+        function openmenu() {
+            sidemenu.style.right = "0";
+        }
+
+        function closemenu() {
+            sidemenu.style.right = "-200px";
+        }
+
+        // PDF Download Functionality
+        async function downloadResumePDF() {
+            const resumeContainer = document.querySelector('.resume-container');
+            const downloadBtn = document.querySelector('.download-btn');
+            const header = document.getElementById('header');
+            const canvas = document.getElementById('site-bg');
+            const mobileBg = document.getElementById('mobile-bg');
+            
+            // Store original styles
+            const originalStyles = new Map();
+            
+            // Hide elements not needed in PDF
+            [downloadBtn, header, canvas, mobileBg].forEach(el => {
+                if (el) {
+                    originalStyles.set(el, el.style.display);
+                    el.style.display = 'none';
+                }
+            });
+            
+            // Store and change resume container styles
+            originalStyles.set(resumeContainer, {
+                background: resumeContainer.style.background,
+                marginTop: resumeContainer.style.marginTop,
+                padding: resumeContainer.style.padding,
+                fontSize: resumeContainer.style.fontSize
+            });
+            
+            resumeContainer.style.background = '#ffffff';
+            resumeContainer.style.marginTop = '0';
+            resumeContainer.style.padding = '20px';
+            resumeContainer.style.fontSize = '0.85em';
+            
+            // Apply black and white to all elements
+            const styledElements = [];
+            
+            resumeContainer.querySelectorAll('.resume-name, .resume-section-title, .resume-entry-company, .skill-category-title, .resume-contact a, .resume-entry-title').forEach(el => {
+                styledElements.push({el, original: el.style.color});
+                el.style.color = '#000000';
+            });
+            
+            resumeContainer.querySelectorAll('.resume-contact, .resume-entry-date, .resume-entry-details, .resume-bullet, .resume-bullet li, .skill-category-content').forEach(el => {
+                styledElements.push({el, original: el.style.color});
+                el.style.color = '#333333';
+            });
+            
+            resumeContainer.querySelectorAll('.resume-header, .resume-section-title').forEach(el => {
+                styledElements.push({el, original: el.style.borderBottomColor, prop: 'borderBottomColor'});
+                el.style.borderBottomColor = '#000000';
+            });
+            
+            const opt = {
+                margin: 5,
+                filename: 'Diyora_Daminova_Resume.pdf',
+                image: { type: 'jpeg', quality: 0.95 },
+                html2canvas: { 
+                    scale: 0.95,
+                    backgroundColor: '#ffffff',
+                    logging: false,
+                    useCORS: true
+                },
+                jsPDF: { 
+                    unit: 'mm', 
+                    format: 'a4', 
+                    orientation: 'portrait'
+                },
+                pagebreak: { mode: 'avoid-all' }
+            };
+            
+            try {
+                await html2pdf().set(opt).from(resumeContainer).save();
+            } catch (error) {
+                console.error('PDF generation error:', error);
+                alert('Error generating PDF. Please try again.');
+            }
+            
+            // Restore all original styles
+            [downloadBtn, header, canvas, mobileBg].forEach(el => {
+                if (el && originalStyles.has(el)) {
+                    el.style.display = originalStyles.get(el);
+                }
+            });
+            
+            const containerStyles = originalStyles.get(resumeContainer);
+            resumeContainer.style.background = containerStyles.background;
+            resumeContainer.style.marginTop = containerStyles.marginTop;
+            resumeContainer.style.padding = containerStyles.padding;
+            resumeContainer.style.fontSize = containerStyles.fontSize;
+            
+            styledElements.forEach(item => {
+                if (item.prop === 'borderBottomColor') {
+                    item.el.style.borderBottomColor = item.original;
+                } else {
+                    item.el.style.color = item.original;
+                }
+            });
+        }
+    </script>
+
+</body>
+
+</html>
